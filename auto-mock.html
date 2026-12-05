@@ -19,6 +19,26 @@
 const $=id=>document.getElementById(id);let db=null,profiles={},staticBanks={},examPatterns={},questions=[],answers={},seconds=0,tick=null,active=null,done=false;
 try{if(window.ALL_EXAM_FIREBASE_CONFIG?.apiKey){firebase.initializeApp(window.ALL_EXAM_FIREBASE_CONFIG);db=firebase.firestore()}}catch(e){console.warn(e)}
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function normalizeText(v){return String(v||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()} 
+function selectDiverse(candidates,count){
+ const groups=new Map();
+ for(const q of shuffle(candidates)){
+  const type=normalizeText(q.questionType),concept=normalizeText(q.conceptId),method=normalizeText(q.methodId);
+  const key=type+'|'+concept+'|'+method;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(q);
+ }
+ const buckets=[...groups.values()],out=[];
+ while(out.length<count){
+  let added=false;
+  for(const bucket of buckets){if(bucket.length){out.push(bucket.pop());added=true;if(out.length===count)break}}
+  if(!added)break;
+ }
+ return out;
+}
+function validateQuestionMetadata(q){
+ return Boolean(normalizeText(q.topic)&&normalizeText(q.questionType)&&normalizeText(q.conceptId)&&normalizeText(q.methodId)&&normalizeText(q.ruleId)&&String(q.explanation||'').trim());
+}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showHistory(){let h=[];try{h=JSON.parse(localStorage.getItem('aei_auto_mock_history')||'[]')}catch{}$('history').innerHTML=h.length?h.slice(0,10).map(x=>'<div class="history"><b>'+safe(x.exam)+'</b> · '+safe(x.date)+'<br>'+x.score+'/'+x.max+' गुण · बरोबर '+x.correct+' · चुकीचे '+x.wrong+'</div>').join(''):'अजून टेस्ट पूर्ण केलेली नाही.'}
 async function init(){
@@ -54,7 +74,9 @@ function profileInfo(){
 }
 async function buildTest(){const p=profiles[$('exam').value],lang=$('language').value;if(!p)return;const blueprint=p.subjectBlueprint||[];if(!blueprint.length){$('status').textContent='या परीक्षेच्या profile मध्ये subjectBlueprint नाही.';return}
 $('generate').disabled=true;$('status').textContent='प्रश्न निवडत आहे...';
-try{const snap=staticBanks[p.id]?null:await db.collection('questionBank').doc(p.id).collection('questions').where('published','==',true).get();const source=staticBanks[p.id]||snap.docs.map(d=>({id:d.id,...d.data()}));const pool=source.filter(q=>(q.language||'').toLowerCase().startsWith(lang)&&(q.question||q.text)&&Array.isArray(q.options)&&q.options.length>=2&&String(q.correctOption||q.answer||q.correctAnswer||'').trim());let selected=[];
+try{const snap=staticBanks[p.id]?null:await db.collection('questionBank').doc(p.id).collection('questions').where('published','==',true).get();const source=staticBanks[p.id]||snap.docs.map(d=>({id:d.id,...d.data()}));const languagePool=source.filter(q=>(q.language||'').toLowerCase().startsWith(lang)&&(q.question||q.text)&&Array.isArray(q.options)&&q.options.length>=2&&String(q.correctOption||q.answer||q.correctAnswer||'').trim());const pool=languagePool.filter(validateQuestionMetadata);let selected=[];
+if(pool.length<languagePool.length){const missing=languagePool.length-pool.length;throw new Error(missing+' प्रश्नांमध्ये Topic, Question Type, Concept, Method, Rule किंवा पूर्ण Explanation metadata नाही. अशा प्रश्नांवरून वेगवेगळ्या प्रकारची टेस्ट असल्याचा दावा केला जाणार नाही. Question bank दुरुस्त करा.');}
+const seenPrompts=new Set();for(const q of pool){const key=normalizeText(q.question||q.text);if(seenPrompts.has(key))throw new Error('Question bank मध्ये एकसारखा प्रश्न पुन्हा आढळला: '+key);seenPrompts.add(key);}
 const difficultyPlan=p.difficultyBlueprint||[];
 if(!difficultyPlan.length)throw new Error('या परीक्षेसाठी difficultyBlueprint सेट नाही. Exam level निश्चित नसताना टेस्ट तयार केली जाणार नाही.');
 const requiredTotal=Number(p.totalQuestions||0);
@@ -69,7 +91,7 @@ for(const s of blueprint){
  for(const [level,countRaw] of Object.entries(breakdown)){
   const count=Number(countRaw||0), candidates=subjectPool.filter(q=>norm(q.difficulty)===norm(level));
   if(candidates.length<count)throw new Error(s.subject+' — '+level+' स्तराचे '+count+' प्रश्न आवश्यक; उपलब्ध '+candidates.length+'. पुरेसे exam-level प्रश्न नसल्याने टेस्ट तयार केली नाही.');
-  subjectSelected.push(...shuffle(candidates).slice(0,count));
+  const varied=selectDiverse(candidates,count);if(varied.length<count)throw new Error(s.subject+' — '+level+' स्तरात पुरेसे वेगवेगळे Question Type/Concept/Method उपलब्ध नाहीत. पुनरावृत्ती करून प्रश्न भरले जाणार नाहीत.');subjectSelected.push(...varied);
  }
  if(subjectSelected.length!==Number(s.count))throw new Error(s.subject+' ची difficulty-wise प्रश्नसंख्या जुळत नाही.');
  selected.push(...subjectSelected);
