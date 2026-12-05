@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "examId": "ssc-gd",
+  "examName": "SSC GD Constable",
+  "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf",
+  "level": "Matriculation; keep question complexity within the notified exam standard",
+  "subjects": [
+    {
+      "subject": "Elementary Mathematics",
+      "topics": [
+        {
+          "topic": "Number System",
+          "types": [
+            "place-value and digit constraints",
+            "divisibility and remainders",
+            "HCF-LCM word problem",
+            "fraction-decimal conversion",
+            "multi-step operations with brackets"
+          ]
+        },
+        {
+          "topic": "Whole Numbers, Decimals and Fractions",
+          "types": [
+            "mixed operations",
+            "comparison and ordering",
+            "fraction of a quantity",
+            "decimal-based shopping or measurement word problem",
+            "missing value"
+          ]
+        },
+        {
+          "topic": "Percentage",
+          "types": [
+            "direct percentage",
+            "reverse percentage",
+            "successive increase/decrease",
+            "population or salary word problem",
+            "discount and marked-price combination",
+            "percentage comparison"
+          ]
+        },
+        {
+          "topic": "Ratio and Proportion",
+          "types": [
+            "simplifying ratios",
+            "continued proportion",
+            "division of amount",
+            "mixture-style proportion within syllabus level",
+            "ratio change after addition/removal",
+            "multi-step word problem"
+          ]
+        },
+        {
+          "topic": "Average",
+          "types": [
+            "direct average",
+            "missing observation",
+            "combined average",
+            "replacement of one value",
+            "age or score word problem",
+            "weighted grouping"
+          ]
+        },
+        {
+          "topic": "Interest",
+          "types": [
+            "simple interest",
+            "principal/rate/time reverse calculation",
+            "amount comparison",
+            "year-wise word problem"
+          ]
+        },
+        {
+          "topic": "Profit and Loss",
+          "types": [
+            "cost/selling price reverse calculation",
+            "profit-loss percentage",
+            "successive transaction",
+            "false-weight style arithmetic only when syllabus-appropriate",
+            "discount plus profit/loss word problem"
+          ]
+        },
+        {
+          "topic": "Discount",
+          "types": [
+            "single discount",
+            "successive discounts",
+            "marked price from selling price",
+            "discount with profit target"
+          ]
+        },
+        {
+          "topic": "Mensuration",
+          "types": [
+            "perimeter-area relation",
+            "composite rectangle/square",
+            "circle circumference-area",
+            "surface/volume where included in current syllabus",
+            "unit conversion with multi-step calculation"
+          ]
+        },
+        {
+          "topic": "Time and Distance",
+          "types": [
+            "speed-distance-time",
+            "relative speed",
+            "average speed over segments",
+            "late/early arrival",
+            "train or journey word problem"
+          ]
+        },
+        {
+          "topic": "Ratio and Time",
+          "types": [
+            "work-time efficiency ratio",
+            "combined work",
+            "alternate work schedules",
+            "work completed in stages"
+          ]
+        },
+        {
+          "topic": "Time and Work",
+          "types": [
+            "individual efficiency",
+            "together work",
+            "work left after partial completion",
+            "men-days style problem",
+            "leak/inlet-outlet only if syllabus-appropriate"
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "General Intelligence and Reasoning",
+      "topics": [
+        {
+          "topic": "Analogy",
+          "types": [
+            "number analogy",
+            "letter analogy",
+            "word relationship",
+            "figural analogy"
+          ]
+        },
+        {
+          "topic": "Similarities and Differences",
+          "types": [
+            "odd one out",
+            "classification by rule",
+            "paired comparison"
+          ]
+        },
+        {
+          "topic": "Spatial Visualization and Orientation",
+          "types": [
+            "rotation",
+            "direction after turns",
+            "2D/3D spatial relation"
+          ]
+        },
+        {
+          "topic": "Visual Memory, Discrimination and Observation",
+          "types": [
+            "pattern change",
+            "detail comparison",
+            "figure matching"
+          ]
+        },
+        {
+          "topic": "Relationship Concepts",
+          "types": [
+            "blood relation",
+            "family tree",
+            "coded relation"
+          ]
+        },
+        {
+          "topic": "Arithmetical Reasoning and Figural Classification",
+          "types": [
+            "operator substitution",
+            "equation-based reasoning",
+            "figure grouping"
+          ]
+        },
+        {
+          "topic": "Arithmetic Number Series and Non-verbal Series",
+          "types": [
+            "constant/difference pattern",
+            "alternating series",
+            "square/cube or mixed pattern",
+            "figure progression"
+          ]
+        },
+        {
+          "topic": "Coding and Decoding",
+          "types": [
+            "letter shift",
+            "position/value coding",
+            "word substitution",
+            "multi-rule coding"
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "General Knowledge and General Awareness",
+      "topics": [
+        {
+          "topic": "History and Culture",
+          "types": [
+            "chronology",
+            "cause and consequence",
+            "person-event matching",
+            "culture and heritage fact application"
+          ]
+        },
+        {
+          "topic": "Geography",
+          "types": [
+            "location and map relation",
+            "physical geography concept",
+            "climate and resource application"
+          ]
+        },
+        {
+          "topic": "Economic Scene",
+          "types": [
+            "basic economic term",
+            "institution-function matching",
+            "everyday economy scenario"
+          ]
+        },
+        {
+          "topic": "General Polity and Indian Constitution",
+          "types": [
+            "constitutional provision concept",
+            "institution and function",
+            "rights/duties distinction",
+            "governance scenario"
+          ]
+        },
+        {
+          "topic": "Everyday Science and Scientific Research",
+          "types": [
+            "daily-life application",
+            "basic concept identification",
+            "experiment/result interpretation at school level"
+          ]
+        },
+        {
+          "topic": "Sports and Current Events",
+          "types": [
+            "event-person matching",
+            "award/achievement",
+            "date/place/organisation matching; verify facts as of test publication"
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "English/Hindi",
+      "topics": [
+        {
+          "topic": "Basic Language Understanding",
+          "types": [
+            "contextual vocabulary",
+            "sentence completion",
+            "error identification",
+            "sentence improvement",
+            "word usage"
+          ]
+        },
+        {
+          "topic": "Comprehension",
+          "types": [
+            "main idea",
+            "direct inference",
+            "contextual meaning",
+            "sequence and conclusion"
+          ]
+        }
+      ]
+    }
+  ],
+  "generationRules": [
+    "A test must sample across distinct question types and concepts; do not merely change numbers in one template.",
+    "For mathematics, include verbal word problems and multi-step calculations where the topic supports them.",
+    "Use plausible distractors based on common calculation or interpretation mistakes, but ensure one unambiguously correct answer.",
+    "Do not add calculus or other material outside the verified SSC GD syllabus and level.",
+    "Every question needs topic, questionType, conceptId, methodId, ruleId, difficulty, correct answer and step-by-step explanation.",
+    "Do not repeat a canonical question in another test; translations share canonicalQuestionId and do not count as new questions.",
+    "Use only syllabus-appropriate difficulty. A tricky question must test reasoning, not ambiguous wording.",
+    "If unique questions are insufficient, stop and report the shortage instead of reusing questions."
+  ]
+}
