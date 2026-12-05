@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "title": "ALL EXAM INDIA — Topic-wise Question Quality Standard",
+  "appliesTo": "Every exam, every subject, every topic, every practice set and every mock test",
+  "rules": [
+    "Every question must belong to an exact exam, subject and syllabus topic.",
+    "Within a topic test, use different question types, concepts, solving methods and applicable rules; do not repeat one template with changed numbers.",
+    "Every question must carry topic, questionType, conceptId, methodId and ruleId metadata.",
+    "Do not repeat normalized question statements within a bank, test, or a user's previous attempts where history is available.",
+    "Do not fill a test by duplicating questions or by silently substituting questions from another topic.",
+    "Use the exam's verified difficulty distribution and vary easy, medium and hard questions only as the exam profile specifies.",
+    "Each question must have four clear options where the exam format requires them, one verified correct answer, and a step-by-step explanation that states the rule/method used.",
+    "Bilingual translations share a canonicalQuestionId and are not counted as separate question variants.",
+    "PYQs must retain verifiable source/year metadata; newly written questions must be labeled original practice, never PYQ.",
+    "If the bank lacks enough distinct, validated questions, do not publish or start the test; report the exact shortage."
+  ],
+  "requiredQuestionFields": [
+    "id",
+    "examId",
+    "subject",
+    "topic",
+    "questionType",
+    "conceptId",
+    "methodId",
+    "ruleId",
+    "difficulty",
+    "language",
+    "question",
+    "options",
+    "correctOption",
+    "explanation",
+    "canonicalQuestionId",
+    "sourceType",
+    "published"
+  ],
+  "recommendedQuestionFields": [
+    "solutionSteps",
+    "sourceUrl",
+    "sourceYear",
+    "verifiedPYQ",
+    "tags"
+  ],
+  "duplicatePolicy": {
+    "promptNormalization": "lowercase, Unicode normalization, remove punctuation and repeated whitespace",
+    "bilingual": "compare canonicalQuestionId across languages",
+    "variant": "changed numbers alone do not create a new question type or concept"
+  },
+  "testSelection": {
+    "noReplacement": true,
+    "spreadAcrossQuestionTypes": true,
+    "spreadAcrossConcepts": true,
+    "spreadAcrossMethods": true,
+    "topicLocked": true,
+    "failWhenInsufficient": true
+  }
+}
